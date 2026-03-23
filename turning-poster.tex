@@ -1,0 +1,322 @@
+\documentclass[10pt]{article}
+
+%% ---- Paper Selection ----
+%% Default: letter. Override via command line (always use -jobname):
+%%   pdflatex -jobname turning-poster-legal "\def\PAPER{legal}\input{turning-poster}"
+%%   pdflatex -jobname turning-poster-tabloid "\def\PAPER{tabloid}\input{turning-poster}"
+\providecommand{\PAPER}{letter}
+
+%% ---- Page Setup ----
+\usepackage{geometry}
+\usepackage{ifthen}
+
+%% Content dimensions: letter baseline (8.5in - 2x8mm margins = 199.9mm wide)
+%% Tabloid scale: (11in - 16mm) / 199.9mm = 263.4/199.9 = 1.318
+\newlength{\contentwidth}
+\newlength{\contentheight}
+\ifthenelse{\equal{\PAPER}{tabloid}}{%
+  \geometry{paperwidth=11in, paperheight=17in, top=8mm, bottom=8mm, left=8mm, right=8mm}%
+  \setlength{\contentwidth}{199.9mm}%
+  \setlength{\contentheight}{315.5mm}%  %% = (17in - 16mm) / 1.318
+  \def\CONTENTSCALE{1.318}%
+}{\ifthenelse{\equal{\PAPER}{legal}}{%
+  \geometry{legalpaper, top=5mm, bottom=5mm, left=8mm, right=8mm}%
+  \setlength{\contentwidth}{199.9mm}%
+  \setlength{\contentheight}{345.6mm}%  %% = 14in - 10mm
+  \def\CONTENTSCALE{1.0}%
+}{%
+  \geometry{letterpaper, top=5mm, bottom=5mm, left=8mm, right=8mm}%
+  \setlength{\contentwidth}{199.9mm}%
+  \setlength{\contentheight}{269.4mm}%  %% = 11in - 10mm
+  \def\CONTENTSCALE{1.0}%
+}}
+
+%% ---- Font ----
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+
+%% ---- Colors (load BEFORE tcolorbox to ensure [table] option) ----
+\usepackage[table]{xcolor}
+
+%% ---- Graphics ----
+\usepackage{graphicx}
+
+%% ---- Tables ----
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{nicefrac}
+
+%% ---- Colored Boxes ----
+\usepackage[most]{tcolorbox}
+
+%% ---- Math ----
+\usepackage{amsmath}
+
+%% ---- Lists ----
+\usepackage{enumitem}
+
+%% ---- Typography ----
+\usepackage{microtype}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\hfuzz=1pt  %% suppress sub-1pt overfull warnings (rounding in scaled content)
+\renewcommand{\arraystretch}{1.45}
+
+%% ============================================================
+%% Brand Colors — Roswell Firelabs
+%% ============================================================
+\definecolor{rflred}{HTML}{EE2D3B}
+\definecolor{rflteal}{HTML}{4AACA3}
+\definecolor{rflgold}{HTML}{F4C134}
+\definecolor{rfldark}{HTML}{3D3D3D}
+\definecolor{rflrowA}{HTML}{FFFFFF}
+\definecolor{rflrowB}{HTML}{EBF7F6}
+
+%% ---- Section Header: white text on colored background ----
+\newcommand{\sechead}[2]{%
+  \noindent
+  \begin{tcolorbox}[
+    colback=#1, colframe=#1, colupper=white,
+    boxrule=0pt, arc=2pt,
+    top=4pt, bottom=4pt, left=6pt, right=6pt,
+    fontupper=\bfseries\normalsize
+  ]
+  #2
+  \end{tcolorbox}%
+  \vspace{1.5mm}%
+}
+
+%% ---- Section Header: dark text on light/bright background ----
+\newcommand{\secheaddark}[2]{%
+  \noindent
+  \begin{tcolorbox}[
+    colback=#1, colframe=#1, colupper=rfldark,
+    boxrule=0pt, arc=2pt,
+    top=4pt, bottom=4pt, left=6pt, right=6pt,
+    fontupper=\bfseries\normalsize
+  ]
+  #2
+  \end{tcolorbox}%
+  \vspace{1.5mm}%
+}
+
+\begin{document}
+\noindent\scalebox{\CONTENTSCALE}{%
+\begin{minipage}[t][\contentheight][s]{\contentwidth}
+
+%% ============================================================
+%% HEADER
+%% ============================================================
+\begin{tcolorbox}[
+  colback=rfldark, colframe=rfldark,
+  boxrule=0pt, arc=0pt,
+  top=5pt, bottom=5pt, left=6pt, right=6pt
+]
+  \colorbox{white}{\includegraphics[height=1.1cm]{images/roswellfirelabs-logo.png}}%
+  \hfill%
+  {\color{white}\Large\bfseries Wood Turning Quick Reference}
+\end{tcolorbox}
+
+\vspace{1.5mm}
+
+%% ============================================================
+%% MACHINE SPECS — Laguna 12/16
+%% Verify exact specs against your machine manual.
+%% ============================================================
+\begin{tcolorbox}[
+  colback=rflred, colframe=rflred, colupper=white,
+  boxrule=0pt, arc=0pt,
+  top=3pt, bottom=3pt, left=6pt, right=6pt
+]
+  \centering\small
+  {\color{white}\textbf{Laguna 12/16 Lathe}\quad\textbar\quad
+  Swing: 12\,in [305\,mm]\quad\textbar\quad
+  Between Centers: 16\,in [406\,mm]\quad\textbar\quad
+  Spindle: 1''\,$\times$\,8\,TPI\quad\textbar\quad
+  Speed: 60\,--\,3{,}200\,RPM}
+\end{tcolorbox}
+
+\vspace{1.5mm}
+
+%% ============================================================
+%% SPEED FORMULA
+%% ============================================================
+\begin{tcolorbox}[
+  colback=rflteal, colframe=rflteal, colupper=white,
+  boxrule=0pt, arc=2pt,
+  top=5pt, bottom=5pt, left=6pt, right=6pt
+]
+  \centering
+  {\bfseries\large Speed Formula:}\quad
+  $\displaystyle \text{RPM} = \frac{6000}{\text{D (in)}}$
+  {\small$\left[\dfrac{150{,}000}{\text{D (mm)}}\right]$}
+  \quad{\small\color{white!90!rflteal}---\; use \textbf{half} for roughing,
+  \textbf{quarter} for unbalanced/bark-edge blanks}
+\end{tcolorbox}
+
+\vspace{2.5mm}
+
+%% ============================================================
+%% TWO-COLUMN MAIN CONTENT
+%% ============================================================
+\noindent
+\begin{minipage}[t]{0.545\linewidth}
+
+  %% --- Turning Speeds ---
+  \sechead{rfldark}{Turning Speeds (RPM)}
+
+  \small
+  \noindent
+  \begin{tabular}{>{\bfseries}r r r}
+    \toprule
+    \multicolumn{1}{c}{\textbf{Diameter}} & \textbf{Roughing} & \textbf{Turning / Finishing} \\
+    \midrule
+    \rowcolor{rflrowA}  1\,'' {\scriptsize[25\,mm]}  & 1{,}000 & 3{,}200\textsuperscript{†} \\
+    \rowcolor{rflrowB}  2\,'' {\scriptsize[51\,mm]}  & 1{,}000 & 3{,}000 \\
+    \rowcolor{rflrowA}  3\,'' {\scriptsize[76\,mm]}  &   800   & 2{,}000 \\
+    \rowcolor{rflrowB}  4\,'' {\scriptsize[102\,mm]} &   600   & 1{,}500 \\
+    \rowcolor{rflrowA}  5\,'' {\scriptsize[127\,mm]} &   500   & 1{,}200 \\
+    \rowcolor{rflrowB}  6\,'' {\scriptsize[152\,mm]} &   400   & 1{,}000 \\
+    \rowcolor{rflrowA}  7\,'' {\scriptsize[178\,mm]} &   350   &   850   \\
+    \rowcolor{rflrowB}  8\,'' {\scriptsize[203\,mm]} &   300   &   750   \\
+    \rowcolor{rflrowA}  9\,'' {\scriptsize[229\,mm]} &   250   &   670   \\
+    \rowcolor{rflrowB} 10\,'' {\scriptsize[254\,mm]} &   200   &   600   \\
+    \rowcolor{rflrowA} 11\,'' {\scriptsize[279\,mm]} &   200   &   545   \\
+    \rowcolor{rflrowB} 12\,'' {\scriptsize[305\,mm]} &   150   &   500   \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.5mm}
+  {\footnotesize \textsuperscript{†}Capped at machine maximum (3,200\,RPM).
+  Turning/Finishing values from formula 6000\,$\div$\,D.}
+
+  \vspace{5mm}
+
+  \begin{tcolorbox}[
+    colback=rflgold!20, colframe=rflgold,
+    boxrule=1pt, arc=2pt,
+    top=6pt, bottom=6pt, left=6pt, right=6pt,
+    fontupper=\small
+  ]
+    \textbf{Safety:} Always start at the \textbf{lowest speed} and increase gradually.
+    For unbalanced, green, or bark-edge stock, begin at 60\,--\,150\,RPM and observe for
+    vibration before increasing.
+  \end{tcolorbox}
+
+  \vfill
+
+  \begin{tcolorbox}[
+    colback=rflteal!10, colframe=rflteal,
+    boxrule=1pt, arc=2pt,
+    top=6pt, bottom=6pt, left=6pt, right=6pt,
+    fontupper=\small
+  ]
+    \textbf{Quick Rules of Thumb}
+    \begin{itemize}[leftmargin=1.2em, itemsep=2pt, topsep=3pt, parsep=0pt]
+      \item Tool rest: \textbf{1/4''--1/2'' [6--13\,mm]} from the workpiece; re-adjust as diameter decreases
+      \item Always stand to the \textbf{side} of the lathe axis when starting
+      \item Wet/green wood turns better at \textbf{lower speeds} --- moisture causes imbalance
+      \item A \textbf{sharp tool} at low speed cuts better than a dull tool at high speed
+      \item Hear a thump? Stop and re-check your mounting before proceeding
+    \end{itemize}
+  \end{tcolorbox}
+
+\end{minipage}%
+\hfill%
+\begin{minipage}[t]{0.44\linewidth}
+
+  %% --- Scroll Chuck Sizes ---
+  \sechead{rflred}{Scroll Chuck \& Jaw Sizes}
+
+  \small
+  \noindent
+  \begin{tabular}{l l l}
+    \toprule
+    \textbf{Jaw Set}    & \textbf{Tenon (contract)}  & \textbf{Recess (expand)} \\
+    \midrule
+    \rowcolor{rflrowA} Mini \#1       & 1''--1\nicefrac{3}{8}'' {\scriptsize[25--35\,mm]}          & 1\nicefrac{5}{8}''--2\nicefrac{1}{2}'' {\scriptsize[40--65\,mm]}  \\
+    \rowcolor{rflrowB} Standard \#2   & 1\nicefrac{3}{8}''--2\nicefrac{1}{4}'' {\scriptsize[35--57\,mm]} & 2\nicefrac{1}{8}''--3\nicefrac{1}{2}'' {\scriptsize[55--90\,mm]}  \\
+    \rowcolor{rflrowA} Large \#3      & 2''--3'' {\scriptsize[50--75\,mm]}                          & 3\nicefrac{1}{2}''--5\nicefrac{1}{8}'' {\scriptsize[90--130\,mm]} \\
+    \rowcolor{rflrowB} Jumbo \#4      & 3''--5'' {\scriptsize[75--125\,mm]}                         & 5\nicefrac{1}{8}''--7'' {\scriptsize[130--175\,mm]}               \\
+    \bottomrule
+  \end{tabular}%
+
+  \vspace{0.5mm}
+  {\footnotesize
+    Tenon: slight dovetail undercut recommended. Recess depth: \nicefrac{1}{8}''--\nicefrac{3}{16}'' [3\,--\,5\,mm].\\
+    Interior corner must be clean --- no rounding or ridges --- that's what lets a small recess grip with authority.\\
+    Jacobs chuck capacity: up to 1/2'' [13\,mm] (standard) or 5/8'' [16\,mm] (heavy-duty).
+  }
+
+  \vspace{3mm}
+
+  %% --- Drilling Speeds ---
+  \sechead{rflteal}{Drilling Speeds (Tailstock, MT2 Jacobs Chuck)}
+
+  \small
+  \noindent
+  \begin{tabular}{l r}
+    \toprule
+    \textbf{Bit Diameter}                     & \textbf{RPM}       \\
+    \midrule
+    \rowcolor{rflrowA} Under 1/8'' {\scriptsize[3\,mm]}      & 2{,}500 -- 3{,}200 \\
+    \rowcolor{rflrowB} 1/8'' -- 1/4'' {\scriptsize[3--6\,mm]}  & 1{,}500 -- 2{,}500 \\
+    \rowcolor{rflrowA} 1/4'' -- 3/8'' {\scriptsize[6--10\,mm]} & 1{,}000 -- 1{,}500 \\
+    \rowcolor{rflrowB} 3/8'' -- 1/2'' {\scriptsize[10--13\,mm]}&   750 -- 1{,}000   \\
+    \rowcolor{rflrowA} 1/2'' -- 3/4'' {\scriptsize[13--19\,mm]}&   500 --   750     \\
+    \rowcolor{rflrowB} 3/4'' -- 1''   {\scriptsize[19--25\,mm]}&   300 --   500     \\
+    \rowcolor{rflrowA} Over 1''       {\scriptsize[25\,mm+]}   &   150 --   300     \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.5mm}
+  {\footnotesize Always drill from the \textbf{tailstock} (MT2 arbor) --- never the headstock.
+  Back out frequently to clear chips. Use sharp bits and cutting fluid for deep holes.}
+
+  \vspace{3mm}
+
+  %% --- Sanding Speeds ---
+  \secheaddark{rflgold}{Sanding Speeds}
+
+  \small
+  \noindent
+  \begin{tabular}{l r}
+    \toprule
+    \textbf{Operation}                        & \textbf{RPM}       \\
+    \midrule
+    \rowcolor{rflrowA} Shaping (80\,--\,120 grit)    & 500 -- 800   \\
+    \rowcolor{rflrowB} General (150\,--\,220 grit)   & 800 -- 1{,}200 \\
+    \rowcolor{rflrowA} Fine finish (320+ grit)       & 300 -- 600   \\
+    \rowcolor{rflrowB} Power sanding (disk/pad)      & 500 -- 1{,}000 \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.5mm}
+  {\footnotesize Keep abrasive moving to prevent heat buildup.}
+
+\end{minipage}
+
+\vfill
+
+%% ============================================================
+%% FOOTER
+%% ============================================================
+\begin{tcolorbox}[
+  colback=rfldark, colframe=rfldark, colupper=white,
+  boxrule=0pt, arc=0pt,
+  top=3pt, bottom=3pt, left=6pt, right=6pt,
+  fontupper=\footnotesize
+]
+  \color{white}
+  \textbf{Roswell Firelabs} \textbar{}
+  Speeds are guidelines --- always verify against your material, tool sharpness, and machine condition.
+  \hfill Laguna 12/16 specs: verify against machine manual.
+\end{tcolorbox}
+
+\end{minipage}}%
+
+\end{document}

@@ -1,0 +1,20 @@
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.synctex(busy)
+
+# Compiled PDFs (regenerate with `make`)
+*.pdf
+
+# Makefile dependency check stamp
+.check-stamp
+
+# Claude Code local settings (permissions, tool config)
+.claude/
